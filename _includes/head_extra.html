@@ -1,0 +1,6 @@
+{% if page.permalink %}
+  {% assign alt_ja = page.permalink | replace_first: '/en/', '/ja/' %}
+  {% assign alt_en = page.permalink | replace_first: '/ja/', '/en/' %}
+  <link rel="alternate" href="{{ alt_ja | absolute_url }}" hreflang="ja">
+  <link rel="alternate" href="{{ alt_en | absolute_url }}" hreflang="en">
+{% endif %}

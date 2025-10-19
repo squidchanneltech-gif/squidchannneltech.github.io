@@ -1,0 +1,26 @@
+title: "Implementation-Ready Tools Hub"
+description: "A curated list of ready-to-run code and tools."
+url: "https://yourname.github.io" # change me
+theme: minima
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+collections:
+  tools:
+    output: true
+    permalink: /:collection/:name/
+
+defaults:
+  - scope: { path: "", type: tools }
+    values:
+      layout: tool
+      lang: "ja" # default language if not specified
+
+exclude:
+  - scripts
+  - .github
+  - README.md
+  - Gemfile
+  - Gemfile.lock

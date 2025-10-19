@@ -1,0 +1,15 @@
+<a class="card" href="{{ include.item.url | relative_url | replace_first: '/tools/', '/' | prepend: '/' | replace_first: '//', '/' | prepend: include.base }}">
+  <div class="card-body">
+    <h3 class="card-title">
+      {% if include.lang == 'en' and include.item.title_en %}{{ include.item.title_en }}{% else %}{{ include.item.title }}{% endif %}
+    </h3>
+    <p class="card-meta">
+      {% if include.item.lang_list %}<span>{{ include.item.lang_list | join: ", " }}</span>{% endif %}
+      {% if include.item.tags %}<span>{{ include.item.tags | join: ", " }}</span>{% endif %}
+    </p>
+    <p class="card-desc">
+      {% if include.lang == 'en' and include.item.one_liner_en %}{{ include.item.one_liner_en | truncate: 110 }}
+      {% else %}{{ include.item.excerpt | strip_html | default: include.item.one_liner | truncate: 110 }}{% endif %}
+    </p>
+  </div>
+</a>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'ja' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ page.excerpt | strip_html | truncate: 150 | default: site.description }}">
+  <link rel="stylesheet" href="{{ "/assets/style.css" | relative_url }}">
+  {% feed_meta %}
+  {% seo %}
+  {% include head_extra.html %}
+</head>
+<body>
+  {% include adsense.html %}
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title"><a href="{{ "/" | relative_url }}{{ page.lang | default: 'ja' }}/">{{ site.data.i18n[page.lang].site_title }}</a></h1>
+      <p class="site-desc">{{ site.data.i18n[page.lang].site_desc }}</p>
+      <nav class="site-nav">
+        <a href="{{ "/" | relative_url }}{{ page.lang }}/">{% include t.html key="nav_home" %}</a>
+        <a href="{{ "/" | relative_url }}{{ page.lang }}/tools/">{% include t.html key="nav_all" %}</a>
+        <a href="{{ "/" | relative_url }}{{ page.lang }}/about/">{% include t.html key="nav_about" %}</a>
+        {% if page.lang == 'ja' %}
+          <a class="lang-switch" href="{{ page.url | replace_first: '/ja/', '/en/' | absolute_url }}">{% include t.html key="switch_en" %}</a>
+        {% else %}
+          <a class="lang-switch" href="{{ page.url | replace_first: '/en/', '/ja/' | absolute_url }}">{% include t.html key="switch_ja" %}</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {{ content }}
+  </main>
+  <footer class="site-footer container">
+    <p>© {{ "now" | date: "%Y" }} — GitHub Pages</p>
+  </footer>
+</body>
+</html>

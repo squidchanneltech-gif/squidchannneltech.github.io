@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="tool">
+  <h1>
+    {% if page.lang == 'en' and page.title_en %}{{ page.title_en }}{% else %}{{ page.title }}{% endif %}
+  </h1>
+  <div class="meta">
+    {% if page.source %}<span>{% include t.html key="source" %}: {{ page.source }}</span>{% endif %}
+    {% if page.lang_list %}<span>{% include t.html key="lang" %}: {{ page.lang_list | join: ", " }}</span>{% endif %}
+    {% if page.tags %}<span>{% include t.html key="tags" %}: {{ page.tags | join: ", " }}</span>{% endif %}
+    {% if page.last_updated %}<span>{% include t.html key="updated" %}: {{ page.last_updated }}</span>{% endif %}
+  </div>
+  {% include adsense.html %}
+  <div class="content">
+    {% if page.lang == 'en' and page.one_liner_en %}
+      <p><strong>One-liner:</strong> {{ page.one_liner_en }}</p>
+    {% elsif page.one_liner %}
+      <p><strong>One-liner:</strong> {{ page.one_liner }}</p>
+    {% endif %}
+    {{ content }}
+  </div>
+  {% if page.source_url %}
+  <p><a class="btn" href="{{ page.source_url }}" target="_blank" rel="noopener">{% include t.html key="open_original" %}</a></p>
+  {% endif %}
+</article>
